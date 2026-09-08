@@ -1,0 +1,10 @@
+area,status,artifact,basis
+Dataset counts,verified,dataset_counts_verified.csv + official_label_mapping.csv,4831 current prepared windows; historical 4833 memmap shape differs by two omitted invalid/short recordings.
+Main baseline ensemble,verified as stored reference,source_artifacts/reference_latest/baseline_B_ensemble_summary.csv; *_outer_predictions.csv,"85.58% accuracy, 86.06% BA, 85.85% Macro-F1; five-fold ensemble reference."
+Binary fold metrics,verified as stored artifact,source_artifacts/results/binary_representation/exact_binary_baseline_fold.csv,Five fold direct binary collapse; not a per-exercise three-model matrix.
+Error-1/2 diagnostics,verified diagnostic,source_artifacts/results/observability/*; source_artifacts/results/failure_mechanism/*,"Supports difficulty/variability claims, not intrinsic or causal claims."
+Exercise identification,verified limited,source_artifacts/results/levels/level1_fold_metrics.csv,Fold metrics available; confusion matrix not stored.
+Nine-class joint task,verified limited,source_artifacts/results/levels/level3_fold_metrics.csv,Fold metrics available; confusion matrix not stored.
+Interventions,verified exploratory/limited,source_artifacts/results/binary_representation/*; source_artifacts/reference_latest/*,Some fold metrics and p-values available; richer architecture and biomechanical model-level comparisons are not fully traceable.
+Sensor reduction,quarantined — do not report as final,results/sensor_study/*; train_sensor_config.py,Outer held-out loader `vl` was evaluated every epoch and used to retain best state; this is test-informed model selection.
+Terminology,verified editorial decision,final_evidence_package/FINAL_EVIDENCE_REPORT.md,"No registration record found; use pre-specified or predefined, not pre-registered."
