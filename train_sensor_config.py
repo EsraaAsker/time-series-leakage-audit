@@ -5,7 +5,10 @@ from torch import nn
 from torch.utils.data import Dataset, DataLoader
 from sklearn.model_selection import StratifiedKFold
 from sklearn.metrics import accuracy_score, balanced_accuracy_score, f1_score
-ROOT=Path('/home/ubuntu/squat_experiments'); DATA=ROOT/'deep_data'; OUT=ROOT/'results/sensor_study'; OUT.mkdir(parents=True,exist_ok=True)
+ROOT=Path(os.environ.get('SQUAT_ROOT','squat_experiments')).expanduser()
+if not ROOT.exists():
+    raise SystemExit(f'Experiment artifacts not found at {ROOT}. Set SQUAT_ROOT to the directory that holds deep_data/ and results/.')
+DATA=ROOT/'deep_data'; OUT=ROOT/'results/sensor_study'; OUT.mkdir(parents=True,exist_ok=True)
 N=4831; E=np.memmap(DATA/'emg_official.dat',dtype='float32',mode='r',shape=(N,8,5037)); I=np.memmap(DATA/'imu_official.dat',dtype='float32',mode='r',shape=(N,48,593)); raw=np.load(DATA/'labels.npy'); tids=np.load(DATA/'trial_ids.npy',allow_pickle=True)
 # Physical IMU sensor IDs are 1..8; each contributes six channels. The order is four right-leg sensors then four left-leg sensors.
 SUBSET=json.loads(os.environ['SUBSET']); EX=int(os.environ['EXERCISE']); USE_EMG=int(os.environ['USE_EMG']); CONFIG=os.environ['CONFIG']; EPOCHS=int(os.environ.get('EPOCHS','10')); SEED=int(os.environ.get('SEED','2026'))
